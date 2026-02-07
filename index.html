@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Rose Day Vaishnavi ❤️ Nick</title>
+<style>
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+html,body{height:100%;overflow:hidden;}
+body{background:#120008;color:white;position:relative;display:flex;justify-content:center;align-items:center;}/* ROSE RAIN */ .petal{position:fixed;top:-10vh;width:25px;height:25px;border-radius:50%;background:radial-gradient(circle,#ff2f6d,#ff7aa2);opacity:.85;animation:fall linear infinite, sway ease-in-out infinite;z-index:-1;} @keyframes fall{to{transform:translateY(120vh) rotate(360deg);}} @keyframes sway{50%{margin-left:40px;}}
+
+/* FLOATING HEARTS */ .floater{position:fixed;bottom:-10vh;font-size:22px;opacity:.85;animation:floatUp linear infinite;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4));z-index:-1;} @keyframes floatUp{to{transform:translateY(-120vh);opacity:0}}
+
+/* MAIN CONTENT */ .content{position:relative;z-index:2;text-align:center;padding:20px;} h1{font-size:3em;color:#ff7aa2;text-shadow:0 0 20px #ff2f6d;margin-bottom:15px;animation:glow 2s infinite alternate;} @keyframes glow{from{text-shadow:0 0 10px #ff7aa2;}to{text-shadow:0 0 30px #ff2f6d;}} p{font-size:1.2em;margin-bottom:25px;}
+
+/* BUTTON */ .btn{padding:15px 35px;border-radius:50px;border:none;background:linear-gradient(45deg,#ff5f7e,#ff2e63);color:white;font-size:1.2em;cursor:pointer;box-shadow:0 0 20px rgba(255,75,43,0.8);animation:pulse 1.8s infinite;} @keyframes pulse{0%{transform:scale(1);}50%{transform:scale(1.08);}100%{transform:scale(1);}}
+
+/* TYPING */ .typing{margin-top:20px;min-height:60px;font-size:1.2em;white-space:nowrap;overflow:hidden;border-right:2px solid #fff;} .caret{display:inline-block;width:2px;height:1.2em;background:#fff;margin-left:2px;animation:blink 1s infinite;} @keyframes blink{50%{opacity:0}}
+
+/* LOVE LETTER */ .letter{position:fixed;inset:0;display:none;place-items:center;z-index:9;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);} .paper{background:#fff;color:#7a001f;border-radius:18px;width:min(90vw,500px);padding:26px 24px;box-shadow:0 30px 80px rgba(0,0,0,.45);text-align:center;} .paper h2{text-align:center;margin-bottom:10px;} .paper p{line-height:1.7;} .close{margin-top:14px;display:block;margin-left:auto;border:none;background:#ff2f6d;color:#fff;border-radius:999px;padding:8px 16px;cursor:pointer;}
+
+/* FIREWORKS */ .firework{position:absolute;width:6px;height:6px;border-radius:50%;pointer-events:none;opacity:0;}
+
+/* LYRICS */ .lyrics{position:fixed;bottom:15%;width:100%;text-align:center;font-size:1.3em;color:#ffe600;text-shadow:0 0 10px #ff416c;opacity:0;}
+
+/* SLIDESHOW */ .slideshow{margin-top:25px;max-width:90%;height:250px;position:relative;overflow:hidden;border-radius:15px;box-shadow:0 0 25px rgba(255,0,128,.5);} .slideshow img{position:absolute;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease-in-out;} </style>
+
+</head>
+<body><div class="content">
+<h1>Happy Rose Day 🌹</h1>
+<p>To my queen Vaishnavi ❤️<br>— From Nick</p>
+<div class="typing" id="typing"></div><span class="caret"></span>
+<button class="btn" id="openLetter">Open Love Letter 💌</button>
+<button class="btn" id="playMusic" style="margin-top:15px;">▶ Play Our Song</button>
+<div class="lyrics" id="lyrics"></div>
+<div class="slideshow" id="slideshow">
+  <img src="https://i.imgur.com/2Q9uZ9k.jpg" />
+  <img src="https://i.imgur.com/0gCZo0B.jpg" />
+  <img src="https://i.imgur.com/XkQyI0q.jpg" />
+</div>
+</div><!-- LOVE LETTER --><div class="letter" id="letter">
+<div class="paper">
+<h2>My Love,</h2>
+<p>On this Rose Day, every rose reminds me of your smile.<br>Your presence makes my world brighter and my heart fuller.<br>I choose you — today, tomorrow, always.</p>
+<p style="margin-top:10px">Forever yours,<br/><b>Nick</b></p>
+<button class="close" id="closeLetter">Close ✨</button>
+</div>
+</div><!-- YOUTUBE MUSIC --><iframe id="ytplayer" width="0" height="0" src="https://www.youtube.com/embed/Ar5Nk7y4Zxg?enablejsapi=1" frameborder="0" allow="autoplay; encrypted-media"></iframe><script>
+/* ROSE PETALS */
+for(let i=0;i<50;i++){
+  const p=document.createElement('div');
+  p.className='petal';
+  p.style.left=Math.random()*100+'vw';
+  p.style.animationDuration= (Math.random()*10+8)+'s, '+(Math.random()*4+3)+'s';
+  p.style.animationDelay=Math.random()*-20+'s';
+  document.body.appendChild(p);
+}
+
+/* FLOATERS */
+setInterval(()=>{
+  const f=document.createElement('div');
+  f.className='floater';
+  f.textContent=Math.random()>0.5?'❤️':'🌹';
+  f.style.left=Math.random()*100+'vw';
+  f.style.animationDuration=(Math.random()*6+8)+'s';
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),15000);
+},500);
+
+/* TYPING */
+const lines=['You are my favorite forever ❤️','Every rose reminds me of you 🌹','My queen. My peace. My love.','Happy Rose Day, Vaishnavi ✨'];
+const el=document.getElementById('typing');
+let li=0,ci=0,del=false;
+setInterval(()=>{
+  const txt=lines[li];
+  if(!del){ci++; if(ci>txt.length) del=true;}
+  else{ci--; if(ci===0){del=false; li=(li+1)%lines.length;}}
+  el.textContent=txt.slice(0,ci);
+},100);
+
+/* LETTER */
+document.getElementById('openLetter').onclick=()=>document.getElementById('letter').style.display='grid';
+document.getElementById('closeLetter').onclick=()=>document.getElementById('letter').style.display='none';
+
+/* MUSIC + FIREWORKS + LYRICS + SLIDESHOW */
+document.getElementById('playMusic').onclick=()=>{
+  const iframe=document.getElementById('ytplayer');
+  iframe.width='1'; iframe.height='1';
+  iframe.src+='&autoplay=1';
+  createFireworks();
+  showLyrics();
+  startSlideshow();
+};
+
+/* FIREWORKS */
+function createFireworks(){
+  setInterval(()=>{
+    for(let i=0;i<10;i++){
+      const f=document.createElement('div');
+      f.className='firework';
+      f.style.background=['#ff2f6d','#ff7aa2','#ffe600','#ff416c'][Math.floor(Math.random()*4)];
+      f.style.left=Math.random()*100+'vw';
+      f.style.top=Math.random()*70+'vh';
+      document.body.appendChild(f);
+      f.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(2)'}],{duration:1200,iterations:1,fill:'forwards'});
+      setTimeout(()=>f.remove(),1200);
+    }
+  },700);
+}
+
+/* LYRICS */
+function showLyrics(){
+  const lyrics=['I wanna be yours','I wanna be yours','I wanna be yours','Until the stars fall from the sky'];
+  const lEl=document.getElementById('lyrics');
+  let li=0;
+  setInterval(()=>{
+    lEl.style.opacity=1;
+    lEl.textContent=lyrics[li];
+    li=(li+1)%lyrics.length;
+  },4000);
+}
+
+/* SLIDESHOW */
+function startSlideshow(){
+  const slides=document.querySelectorAll('#slideshow img');
+  let index=0;
+  slides.forEach((s,i)=>s.style.opacity=(i===0?1:0));
+  setInterval(()=>{
+    slides[index].style.opacity=0;
+    index=(index+1)%slides.length;
+    slides[index].style.opacity=1;
+  },4000);
+}
+</script></body>
+</html>
